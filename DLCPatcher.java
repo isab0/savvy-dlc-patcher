@@ -15,13 +15,16 @@ public class DLCPatcher{
         new GUI();
     }
     public static void patchFile(){
+        System.out.println(saveFile.getName());
         if (!saveFile.getName().equals("Style Savvy (USA).sav")){
             GUI.errorLabel.setText("ERROR: Incompatible file! Please upload 'Style Savvy (USA).sav'");
+            return;
         }
 
         // If offset is greater than the length of the save
         if (offset2 > saveFile.length()){
             GUI.errorLabel.setText("ERROR: Save file needs to initialized in game!");
+            return;
         }
 
 

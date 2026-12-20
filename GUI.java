@@ -12,13 +12,14 @@ import javax.swing.JPanel;
 
 public class GUI {
     public static JLabel errorLabel;
+    public static JButton patchButton;
     public GUI() {
         JFrame frame = new JFrame();
         JPanel panel = new JPanel();
         JButton uploadButton = new JButton("Upload Save");
-        JButton patchButton = new JButton("Patch Save");
+        patchButton = new JButton("Patch Save");
         patchButton.setEnabled(false);
-        errorLabel = new JLabel("Style Savvy DLC Patcher v1.0");
+        errorLabel = new JLabel("Style Savvy DLC Patcher v1.1");
 
         // Uploading file
         uploadButton.addActionListener(new ActionListener() {
@@ -28,7 +29,7 @@ public class GUI {
                 if (saveFile.exists()){
                     patchButton.setEnabled(true);
                     DLCPatcher.setSaveFile(saveFile);
-                    System.out.println(saveFile.getAbsolutePath());
+                    System.out.println(saveFile.getName());
                     uploadButton.setEnabled(false);
                 }
             }
@@ -56,7 +57,7 @@ public class GUI {
         frame.pack();
         frame.setVisible(true);
         frame.setIconImage(new ImageIcon("resources/icon.png").getImage());
-        frame.setSize(400, 200);
+        frame.setSize(500, 200);
         frame.setResizable(false);
     }
 }
