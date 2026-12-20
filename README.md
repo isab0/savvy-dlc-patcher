@@ -1,10 +1,10 @@
 ## How to use
-Place "Style Savvy (USA).sav" in the folder, and run dlc_patcher.java with the IDE of your choice! Make sure to backup your save file before running.
+Choose "Style Savvy (USA).sav" using the "Upload Save" button, then click "Patch Save" to overwrite your save with the DLC. 
+WARNING: Always backup your save before using this tool!
 
 ## Notes
 Currently only compatible with the USA version of Style Savvy, but I have plans to release versions for other regions.
 
 ## Roadmap
-- Create automatic backup of save
-- Create GUI + Executable so IDE is not required
+- Create automatic backup of uploaded saves
 - Support multiple regions
