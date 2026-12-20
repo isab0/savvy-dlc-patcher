@@ -1,19 +1,22 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.RandomAccessFile;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.io.RandomAccessFile;
 
-public class dlc_patcher{
+public class DLCPatcher{
+    private static File saveFile;
     public static void main(String[] args) throws IOException{
         new GUI();
+        String filePath = FileChooser.getFilePath();
+        
+        // Check file name
+        if (filePath.equals("Style Savvy (USA).sav")){
+            saveFile = new File(filePath);
+        }
+        else{
+            System.err.println("Incompatible File");
+        }
 
-        File saveFile = new File("Style Savvy (USA).sav");
         long offset1 = 0xd2cc;
         long offset2 = 0xd2cd;
         int dlc1 = 0xfe;
