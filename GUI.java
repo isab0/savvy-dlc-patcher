@@ -14,6 +14,7 @@ public class GUI {
         JPanel panel = new JPanel();
         JLabel label = new JLabel("Upload 'Style Savvy (USA).sav'");
         JButton button = new JButton("Upload File");
+        button.addActionListener(this);
 
         panel.setBorder(BorderFactory.createEmptyBorder(30, 30, 10, 30));
         panel.setLayout(new GridLayout(0, 1));
