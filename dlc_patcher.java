@@ -1,10 +1,18 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.RandomAccessFile;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 public class dlc_patcher{
     public static void main(String[] args) throws IOException{
+        new GUI();
+
         File saveFile = new File("Style Savvy (USA).sav");
         long offset1 = 0xd2cc;
         long offset2 = 0xd2cd;
