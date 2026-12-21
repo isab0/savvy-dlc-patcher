@@ -1,10 +1,13 @@
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -51,12 +54,22 @@ public class GUI {
         panel.add(patchButton);
         panel.add(errorLabel);
 
+        try {
+            URL iconURL = getClass().getResource("/resources/icon.png");
+            if (iconURL != null){
+                Image icon = ImageIO.read(iconURL);
+                frame.setIconImage(icon);
+            }
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+  
         frame.add(panel, BorderLayout.CENTER);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setTitle("Style Savvy DLC Patcher");
         frame.pack();
         frame.setVisible(true);
-        frame.setIconImage(new ImageIcon("resources/icon.png").getImage());
         frame.setSize(500, 200);
         frame.setResizable(false);
     }
